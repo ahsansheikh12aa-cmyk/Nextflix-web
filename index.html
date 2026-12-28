@@ -3,252 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nextflix - Stream Movies &amp; Download Official App</title>
-  <meta name="description" content="Watch movies online in your browser or download the official Nextflix Android app." />
+  <title>Nextflix - Web Showcase</title>
+  <meta name="description" content="Browse catalog items and open the official release page." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="LrzSUZPCyPTMvp83UMI8abMsBKLN0_iyECgpK1fMj0A" />
   <link rel="canonical" href="https://ahsansheikh12aa-cmyk.github.io/Nextflix-web/" />
-  <meta property="og:title" content="Nextflix - Stream Movies &amp; Download App" />
-  <meta property="og:description" content="Browse movies, watch in your browser, or download the Nextflix APK." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ahsansheikh12aa-cmyk.github.io/Nextflix-web/" />
-  <meta property="og:image" content="https://ahsansheikh12aa-cmyk.github.io/Nextflix-web/og-image.jpg" />
-  <meta property="og:image:secure_url" content="https://ahsansheikh12aa-cmyk.github.io/Nextflix-web/og-image.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://ahsansheikh12aa-cmyk.github.io/Nextflix-web/og-image.jpg" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Nextflix",
-    "url": "https://ahsansheikh12aa-cmyk.github.io/Nextflix-web/",
-    "description": "Watch movies online in your browser or download the Nextflix Android APK."
-  }
-  </script>
   <style>
-    :root {
-      --red: #E50914;
-      --bg: #141414;
-      --card: #1F1F1F;
-      --surface: #1b1b1b;
-      --text: #ffffff;
-      --muted: #b3b3b3;
-    }
+    :root { --red: #E50914; --bg: #141414; --card: #1F1F1F; --surface: #1b1b1b; --text: #ffffff; --muted: #b3b3b3; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; }
-
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 20px; background: rgba(16,16,16,0.95);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      flex-wrap: wrap; gap: 12px;
-    }
-    .logo { color: var(--red); font-size: 26px; font-weight: 900; letter-spacing: 2px; text-decoration: none; cursor: pointer; }
+    header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: rgba(16,16,16,0.95); border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; gap: 12px; }
+    .logo { color: var(--red); font-size: 26px; font-weight: 900; letter-spacing: 2px; text-decoration: none; }
     .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .search-input {
-      background: #262626; border: none; color: white;
-      padding: 8px 14px; border-radius: 6px; font-size: 14px; width: 190px; outline: none;
-    }
-    .btn-apk {
-      background: var(--red); color: white; text-decoration: none;
-      padding: 8px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: none; cursor: pointer;
-    }
-    .btn-apk:hover { background: #b80710; }
-    .btn-secondary {
-      background: #2b2b2b; color: white; border: 1px solid rgba(255,255,255,0.16);
-      padding: 8px 13px; border-radius: 6px; font-size: 13.5px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none;
-    }
-    .btn-secondary:hover { background: #383838; }
-
-    /* Home View */
-    .hero {
-      position: relative; padding: 44px 20px 34px; text-align: center;
-      background: linear-gradient(180deg, rgba(229,9,20,0.2) 0%, var(--bg) 100%);
-    }
+    .search-input { background: #262626; border: none; color: white; padding: 8px 14px; border-radius: 6px; font-size: 14px; width: 190px; outline: none; }
+    .btn-apk { background: var(--red); color: white; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: none; cursor: pointer; }
+    .btn-secondary { background: #2b2b2b; color: white; border: 1px solid rgba(255,255,255,0.16); padding: 8px 13px; border-radius: 6px; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; }
+    .hero { padding: 44px 20px 34px; text-align: center; background: linear-gradient(180deg, rgba(229,9,20,0.2) 0%, var(--bg) 100%); }
     .hero h1 { font-size: 32px; font-weight: 900; margin-bottom: 10px; }
     .hero p { color: var(--muted); font-size: 15px; max-width: 560px; margin: 0 auto 20px; }
-    .hero-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
     .version-badge { font-size: 12px; color: var(--muted); margin-top: 10px; }
-
-    .pills {
-      display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px 18px;
-      scrollbar-width: none;
-    }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill {
-      background: var(--card); color: white; border: 1px solid rgba(255,255,255,0.2);
-      padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;
-      cursor: pointer; white-space: nowrap;
-    }
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px 18px; scrollbar-width: none; }
+    .pill { background: var(--card); color: white; border: 1px solid rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .pill.active { background: white; color: black; border-color: white; }
-
     main { max-width: 1280px; margin: 0 auto; padding-bottom: 40px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 14px; padding: 0 20px;
-    }
-    .card {
-      background: var(--card); border-radius: 8px; overflow: hidden;
-      cursor: pointer; transition: transform 0.2s;
-    }
-    .card:hover { transform: scale(1.03); }
-    .poster {
-      width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block;
-      background: #2a2a2a;
-    }
+    .grid, .suggestions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; padding: 0 20px; }
+    .card { background: var(--card); border-radius: 8px; overflow: hidden; cursor: pointer; }
+    .poster { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; background: #2a2a2a; }
     .card-info { padding: 8px; }
-    .card-title {
-      font-size: 13.5px; font-weight: 700; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis;
-    }
+    .card-title { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .status { text-align: center; padding: 40px 20px; color: var(--muted); }
-
-    /* Watch Page View */
     #watchView { display: none; max-width: 1280px; margin: 0 auto; padding: 18px 20px 50px; }
     #watchView.active { display: block; }
-    .watch-top-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
-    }
-    .watch-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 290px;
-      gap: 20px;
-      align-items: start;
-    }
-    .player-box {
-      background: var(--surface); border-radius: 10px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
+    .watch-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .watch-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start; }
+    .player-box, .side-panel { background: var(--surface); border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
     video { width: 100%; max-height: 68vh; background: black; display: block; }
     .watch-details { padding: 16px 18px; }
     .watch-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
     .watch-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .watch-desc { font-size: 14px; line-height: 1.6; color: #dddddd; }
-
-    /* Side Action Panel */
-    .side-panel {
-      background: var(--surface); border-radius: 10px; padding: 14px;
-      border: 1px solid rgba(255,255,255,0.08);
-      display: flex; flex-direction: column; gap: 10px;
-      position: sticky; top: 76px;
-    }
+    .side-panel { padding: 14px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 76px; }
     .side-heading { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; }
-    .side-btn {
-      width: 100%; justify-content: flex-start; padding: 10px 12px; font-size: 13.5px;
-    }
+    .side-btn { width: 100%; justify-content: flex-start; padding: 10px 12px; font-size: 13.5px; }
     .copy-note { font-size: 12px; color: #7ee787; min-height: 16px; }
-
-    /* Suggestions Below */
     .suggestions-section { margin-top: 28px; }
-    .section-title { font-size: 18px; font-weight: 800; margin-bottom: 14px; padding: 0 2px; }
-    .suggestions-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 14px;
-    }
-
-    @media (max-width: 900px) {
-      .watch-layout { grid-template-columns: 1fr; }
-      .side-panel { position: static; flex-direction: row; flex-wrap: wrap; }
-      .side-heading { width: 100%; }
-      .side-btn { width: auto; flex: 1 1 140px; justify-content: center; }
-    }
-
-    footer {
-      text-align: center; padding: 20px; font-size: 12px;
-      color: var(--muted); border-top: 1px solid rgba(255,255,255,0.08);
-    }
+    .section-title { font-size: 18px; font-weight: 800; margin: 0 20px 14px; }
+    @media (max-width: 900px) { .watch-layout { grid-template-columns: 1fr; } .side-panel { position: static; flex-direction: row; flex-wrap: wrap; } .side-heading { width: 100%; } .side-btn { width: auto; flex: 1 1 140px; justify-content: center; } }
+    footer { text-align: center; padding: 20px; font-size: 12px; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.08); }
   </style>
 </head>
 <body>
-
   <header>
     <a id="logoBtn" class="logo" href="./">NEXTFLIX</a>
     <div class="header-actions">
       <input type="text" id="searchInput" class="search-input" placeholder="Search movies..." />
-      <a id="headerApkBtn" href="#" class="btn-apk" target="_blank">Download APK</a>
+      <a id="headerApkBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases" class="btn-apk" target="_blank" rel="noopener noreferrer">Releases</a>
     </div>
   </header>
 
-  <!-- HOME CATALOG VIEW -->
   <div id="homeView">
     <section class="hero">
       <h1>Watch Movies Anytime</h1>
-      <p>Stream directly in your browser or download the official Nextflix Android app for the best experience.</p>
-      <div class="hero-buttons">
-        <a id="heroApkBtn" href="#" class="btn-apk" target="_blank" style="padding: 12px 24px; font-size: 16px;">
-          ⬇ Download Nextflix APK
-        </a>
-      </div>
+      <p>Stream directly in your browser or open the official GitHub Releases page.</p>
+      <a id="heroApkBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases" class="btn-apk" target="_blank" rel="noopener noreferrer" style="padding:12px 24px;font-size:16px;">Open Releases</a>
       <div id="versionText" class="version-badge">Loading latest version...</div>
     </section>
-
     <main>
       <div id="pills" class="pills"></div>
       <div id="status" class="status">Loading movies...</div>
       <div id="grid" class="grid"></div>
     </main>
-
-    <section style="max-width:1280px;margin:0 auto 36px;padding:0 20px;color:#b3b3b3;font-size:14px;line-height:1.7;">
-      <h2 style="color:#fff;font-size:20px;margin-bottom:8px;">About Nextflix Android APK</h2>
-      <p>Nextflix lets you browse movies, stream in your browser, and download the Android APK directly from the official page.</p>
-      <h3 style="color:#fff;font-size:16px;margin:14px 0 6px;">How to Install</h3>
-      <p>1. Tap Download Nextflix APK. 2. Allow installation from your browser if prompted. 3. Open the app and sign in or browse.</p>
-    </section>
   </div>
 
-  <!-- SECOND PAGE: WATCH & SUGGESTIONS VIEW -->
   <section id="watchView">
     <div class="watch-top-bar">
-      <button id="backBtn" class="btn-secondary">← Back to Catalog</button>
-      <button id="nextBtn" class="btn-secondary">Next Movie →</button>
+      <button id="backBtn" class="btn-secondary" type="button">← Back to Catalog</button>
+      <button id="nextBtn" class="btn-secondary" type="button">Next Movie →</button>
     </div>
-
     <div class="watch-layout">
       <div class="player-box">
         <video id="videoPlayer" controls playsinline></video>
         <div class="watch-details">
-          <div id="watchTitle" class="watch-title">Movie Title</div>
+          <div id="watchTitle" class="watch-title"></div>
           <div id="watchMeta" class="watch-meta"></div>
           <div id="watchDesc" class="watch-desc"></div>
         </div>
       </div>
-
       <aside class="side-panel">
         <div class="side-heading">Quick Controls</div>
-        <a id="sideApkBtn" href="#" class="btn-apk side-btn" target="_blank">⬇ Download App APK</a>
-        <button id="shareBtn" class="btn-secondary side-btn" type="button">🔗 Copy Movie Link</button>
-        <button id="homeSideBtn" class="btn-secondary side-btn" type="button">🏠 All Movies</button>
+        <a id="sideApkBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases" class="btn-apk side-btn" target="_blank" rel="noopener noreferrer">Open Releases</a>
+        <button id="shareBtn" class="btn-secondary side-btn" type="button">Copy Movie Link</button>
+        <button id="homeSideBtn" class="btn-secondary side-btn" type="button">All Movies</button>
         <div id="copyNote" class="copy-note"></div>
       </aside>
     </div>
-
     <div class="suggestions-section">
       <h2 class="section-title">Suggested For You</h2>
       <div id="suggestionsGrid" class="suggestions-grid"></div>
     </div>
   </section>
 
-  <footer>
-    &copy; 2026 NEXTFLIX. All movies listed are synced from the official catalog.
-  </footer>
+  <footer>&copy; 2026 NEXTFLIX.</footer>
 
   <script>
     const MOVIES_URL = 'https://raw.githubusercontent.com/ahsansheikh12aa-cmyk/Nextflix-date/main/movies.json';
     const VERSION_URL = 'https://raw.githubusercontent.com/ahsansheikh12aa-cmyk/Nextflix-date/main/version.json';
+    const SAFE_HOSTS = ['github.com', 'objects.githubusercontent.com', 'raw.githubusercontent.com'];
 
     let allMovies = [];
     let selectedCategory = 'All';
     let currentMovieIndex = -1;
 
+    function isSafeUrl(raw) {
+      try {
+        const u = new URL(raw);
+        return u.protocol === 'https:' && SAFE_HOSTS.some(h => u.hostname === h || u.hostname.endsWith('.' + h));
+      } catch { return false; }
+    }
+
     function formatCategory(m) {
       const c = (m.category || 'Movies').trim();
-      return c.charAt(0).toUpperCase() + c.slice(1);
+      return c ? c.charAt(0).toUpperCase() + c.slice(1) : 'Movies';
     }
 
     async function loadVersion() {
@@ -257,24 +133,20 @@
         if (!res.ok) return;
         const data = await res.json();
         const url = (data.url || '').trim();
-        if (url) {
-          ['headerApkBtn', 'heroApkBtn', 'sideApkBtn'].forEach(id => {
-            document.getElementById(id).href = url;
-          });
+        if (isSafeUrl(url)) {
+          ['headerApkBtn', 'heroApkBtn', 'sideApkBtn'].forEach(id => { document.getElementById(id).href = url; });
         }
         if (data.version) {
           document.getElementById('versionText').textContent = `Latest App: v${data.version} (build ${data.build || ''})`;
         }
-      } catch (e) {
-        document.getElementById('versionText').textContent = '';
-      }
+      } catch {}
     }
 
     async function loadMovies() {
       const status = document.getElementById('status');
       try {
         const res = await fetch(MOVIES_URL);
-        if (!res.ok) throw new Error('Failed to load');
+        if (!res.ok) throw new Error();
         const raw = await res.json();
         const list = Array.isArray(raw) ? raw : (raw.movies || []);
         allMovies = list.filter(m => m && m.title && m.video);
@@ -282,7 +154,7 @@
         renderCategories();
         renderMovies();
         openFromHashIfPresent();
-      } catch (e) {
+      } catch {
         status.textContent = 'Could not load movies. Please try again later.';
       }
     }
@@ -294,56 +166,60 @@
         const formatted = formatCategory(m);
         if (!cats.includes(formatted)) cats.push(formatted);
       });
-      pillsEl.innerHTML = cats.map(c =>
-        `<button class="pill ${c === selectedCategory ? 'active' : ''}" data-cat="${c}">${c}</button>`
-      ).join('');
-      pillsEl.querySelectorAll('.pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedCategory = btn.dataset.cat;
-          renderCategories();
-          renderMovies();
-        });
+      pillsEl.innerHTML = '';
+      cats.forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'pill' + (c === selectedCategory ? ' active' : '');
+        btn.textContent = c;
+        btn.addEventListener('click', () => { selectedCategory = c; renderCategories(); renderMovies(); });
+        pillsEl.appendChild(btn);
       });
     }
 
-    function cardTemplate(m, idx) {
-      const img = m.poster || m.backdrop || '';
-      const meta = [m.year, formatCategory(m)].filter(Boolean).join(' • ');
-      return `
-        <div class="card" data-idx="${idx}">
-          <img class="poster" src="${img}" alt="${m.title}" loading="lazy" onerror="this.style.visibility='hidden'" />
-          <div class="card-info">
-            <div class="card-title">${m.title}</div>
-            <div class="card-meta">${meta}</div>
-          </div>
-        </div>
-      `;
+    function createCard(m, idx) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const img = document.createElement('img');
+      img.className = 'poster';
+      img.loading = 'lazy';
+      img.alt = m.title;
+      const src = m.poster || m.backdrop || '';
+      if (/^https?:\/\//i.test(src)) img.src = src;
+      img.onerror = () => { img.style.visibility = 'hidden'; };
+
+      const info = document.createElement('div');
+      info.className = 'card-info';
+      const title = document.createElement('div');
+      title.className = 'card-title';
+      title.textContent = m.title;
+      const meta = document.createElement('div');
+      meta.className = 'card-meta';
+      meta.textContent = [m.year, formatCategory(m)].filter(Boolean).join(' • ');
+
+      info.append(title, meta);
+      card.append(img, info);
+      card.addEventListener('click', () => openWatchPage(idx, true));
+      return card;
     }
 
     function renderMovies() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const grid = document.getElementById('grid');
       const status = document.getElementById('status');
-
       const filtered = allMovies.filter(m => {
         const formatted = formatCategory(m);
         const matchesCat = selectedCategory === 'All' || formatted.toLowerCase() === selectedCategory.toLowerCase();
-        const matchesQ = !q || m.title.toLowerCase().includes(q) || formatted.toLowerCase().includes(q) || (m.year || '').toString().includes(q);
+        const matchesQ = !q || m.title.toLowerCase().includes(q) || formatted.toLowerCase().includes(q) || String(m.year || '').includes(q);
         return matchesCat && matchesQ;
       });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
+      grid.innerHTML = '';
+      if (!filtered.length) {
         status.style.display = 'block';
         status.textContent = 'No movies found.';
         return;
       }
-
       status.style.display = 'none';
-      grid.innerHTML = filtered.map(m => cardTemplate(m, allMovies.indexOf(m))).join('');
-      grid.querySelectorAll('.card').forEach(el => {
-        el.addEventListener('click', () => openWatchPage(Number(el.dataset.idx), true));
-      });
+      filtered.forEach(m => grid.appendChild(createCard(m, allMovies.indexOf(m))));
     }
 
     function renderSuggestions(index) {
@@ -351,38 +227,27 @@
       const currentCat = current ? formatCategory(current).toLowerCase() : '';
       const sameCat = allMovies.filter((m, i) => i !== index && formatCategory(m).toLowerCase() === currentCat);
       const others = allMovies.filter((m, i) => i !== index && formatCategory(m).toLowerCase() !== currentCat);
-      const suggestions = [...sameCat, ...others].slice(0, 12);
-
       const sugGrid = document.getElementById('suggestionsGrid');
-      sugGrid.innerHTML = suggestions.map(m => cardTemplate(m, allMovies.indexOf(m))).join('');
-      sugGrid.querySelectorAll('.card').forEach(el => {
-        el.addEventListener('click', () => openWatchPage(Number(el.dataset.idx), true));
-      });
+      sugGrid.innerHTML = '';
+      [...sameCat, ...others].slice(0, 12).forEach(m => sugGrid.appendChild(createCard(m, allMovies.indexOf(m))));
     }
 
     function openWatchPage(index, pushState = true) {
       const m = allMovies[index];
-      if (!m) return;
+      if (!m || !/^https?:\/\//i.test(m.video)) return;
       currentMovieIndex = index;
-
       document.getElementById('homeView').style.display = 'none';
       document.getElementById('watchView').classList.add('active');
-
       document.getElementById('watchTitle').textContent = m.title;
       document.getElementById('watchMeta').textContent = [m.year, formatCategory(m), m.runtime].filter(Boolean).join(' • ');
       document.getElementById('watchDesc').textContent = m.description || '';
       document.getElementById('copyNote').textContent = '';
-
       const video = document.getElementById('videoPlayer');
       video.src = m.video;
       video.play().catch(() => {});
-
       renderSuggestions(index);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (pushState) {
-        history.pushState({ watchIndex: index }, '', `#watch-${index}`);
-      }
+      if (pushState) history.pushState({ watchIndex: index }, '', `#watch-${index}`);
     }
 
     function showHomeView(pushState = true) {
@@ -390,10 +255,8 @@
       video.pause();
       video.src = '';
       currentMovieIndex = -1;
-
       document.getElementById('watchView').classList.remove('active');
       document.getElementById('homeView').style.display = 'block';
-
       if (pushState && location.hash.startsWith('#watch-')) {
         history.pushState({ watchIndex: -1 }, '', location.pathname + location.search);
       }
@@ -401,10 +264,7 @@
 
     function openFromHashIfPresent() {
       const match = location.hash.match(/^#watch-(\d+)$/);
-      if (match) {
-        const idx = Number(match[1]);
-        if (allMovies[idx]) openWatchPage(idx, false);
-      }
+      if (match && allMovies[Number(match[1])]) openWatchPage(Number(match[1]), false);
     }
 
     window.addEventListener('popstate', (e) => {
@@ -418,28 +278,17 @@
 
     document.getElementById('backBtn').addEventListener('click', () => showHomeView(true));
     document.getElementById('homeSideBtn').addEventListener('click', () => showHomeView(true));
-    document.getElementById('logoBtn').addEventListener('click', (e) => {
-      e.preventDefault();
-      showHomeView(true);
-    });
+    document.getElementById('logoBtn').addEventListener('click', (e) => { e.preventDefault(); showHomeView(true); });
     document.getElementById('nextBtn').addEventListener('click', () => {
-      if (!allMovies.length) return;
-      const nextIdx = (currentMovieIndex + 1) % allMovies.length;
-      openWatchPage(nextIdx, true);
+      if (allMovies.length) openWatchPage((currentMovieIndex + 1) % allMovies.length, true);
     });
     document.getElementById('shareBtn').addEventListener('click', async () => {
       const note = document.getElementById('copyNote');
-      try {
-        await navigator.clipboard.writeText(location.href);
-        note.textContent = 'Link copied!';
-      } catch (e) {
-        note.textContent = location.href;
-      }
+      try { await navigator.clipboard.writeText(location.href); note.textContent = 'Link copied!'; }
+      catch { note.textContent = location.href; }
     });
     document.getElementById('searchInput').addEventListener('input', () => {
-      if (document.getElementById('watchView').classList.contains('active')) {
-        showHomeView(true);
-      }
+      if (document.getElementById('watchView').classList.contains('active')) showHomeView(true);
       renderMovies();
     });
 
