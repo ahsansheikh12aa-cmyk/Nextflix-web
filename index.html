@@ -4,14 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MirrorMovie - Web Catalog</title>
-  <meta name="description" content="Browse the MirrorMovie catalog and open official release notes." />
+  <meta name="description" content="Browse the MirrorMovie catalog." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="LrzSUZPCyPTMvp83UMI8abMsBKLN0_iyECgpK1fMj0A" />
   <link rel="canonical" href="https://ahsansheikh12aa-cmyk.github.io/Nextflix-web/" />
   <style>
     :root {
-      /* Red (Default): --accent: #ef4444; --accent-hover: #dc2626; --glow: rgba(239, 68, 68, 0.22); */
-      /* Yellow/Gold:   --accent: #f5c518; --accent-hover: #eab308; --glow: rgba(245, 197, 24, 0.22); */
       --accent: #ef4444;
       --accent-hover: #dc2626;
       --glow: rgba(239, 68, 68, 0.22);
@@ -47,14 +45,6 @@
       padding: 9px 14px; border-radius: 10px; font-size: 14px; width: 225px; outline: none;
     }
     .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--glow); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-      color: var(--accent-ink); text-decoration: none;
-      padding: 9px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; border: none; cursor: pointer;
-      box-shadow: 0 6px 22px var(--glow);
-    }
-    .btn-primary:hover { filter: brightness(1.06); }
     .btn-secondary {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
       padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
@@ -62,7 +52,7 @@
     }
     .btn-secondary:hover { border-color: var(--accent); }
     .hero {
-      padding: 46px 20px 34px; text-align: center;
+      padding: 40px 20px 28px; text-align: center;
       background:
         radial-gradient(ellipse at top, var(--glow), transparent 62%),
         linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
@@ -72,11 +62,10 @@
       display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
       text-transform: uppercase; color: var(--accent);
       background: var(--glow); border: 1px solid rgba(255,255,255,0.08);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
     }
-    .hero h1 { font-size: 34px; font-weight: 900; margin-bottom: 10px; letter-spacing: -0.4px; }
-    .hero p { color: var(--muted); font-size: 15px; max-width: 580px; margin: 0 auto 20px; line-height: 1.55; }
-    .version-badge { font-size: 12px; color: var(--muted); margin-top: 12px; }
+    .hero h1 { font-size: 32px; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.4px; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto; line-height: 1.5; }
     .pills { display: flex; gap: 8px; overflow-x: auto; padding: 20px 20px 14px; scrollbar-width: none; }
     .pill {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
@@ -130,11 +119,9 @@
 
   <div id="homeView">
     <section class="hero">
-      <div class="kicker">MirrorMovie Original</div>
-      <h1>Streaming Reflected. Your Catalog.</h1>
-      <p>Synced with the same movie feed as the app. Browse titles in your browser or visit the official GitHub Releases page.</p>
-      <a id="heroReleaseBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases" class="btn-primary" target="_blank" rel="noopener noreferrer">Official Releases</a>
-      <div id="versionText" class="version-badge">Loading latest release info...</div>
+      <div class="kicker">MirrorMovie</div>
+      <h1>Streaming Reflected.</h1>
+      <p>Watch and discover movies and series in one place.</p>
     </section>
     <main>
       <div id="pills" class="pills"></div>
@@ -174,8 +161,6 @@
 
   <script>
     const MOVIES_URL = 'https://raw.githubusercontent.com/ahsansheikh12aa-cmyk/Nextflix-date/main/movies.json';
-    const VERSION_URL = 'https://raw.githubusercontent.com/ahsansheikh12aa-cmyk/Nextflix-date/main/version.json';
-
     const SAFE_HOSTS = ['github.com', 'objects.githubusercontent.com', 'raw.githubusercontent.com'];
 
     let allMovies = [];
@@ -197,18 +182,6 @@
     function formatCategory(m) {
       const c = (m.category || 'Movies').trim();
       return c ? c.charAt(0).toUpperCase() + c.slice(1) : 'Movies';
-    }
-
-    async function loadVersion() {
-      try {
-        const res = await fetch(VERSION_URL);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.version) {
-          document.getElementById('versionText').textContent =
-            `Latest App: v${data.version}` + (data.build ? ` (build ${data.build})` : '');
-        }
-      } catch {}
     }
 
     async function loadMovies() {
@@ -361,7 +334,6 @@
       renderMovies();
     });
 
-    loadVersion();
     loadMovies();
   </script>
 </body>
