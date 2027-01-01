@@ -173,7 +173,7 @@
     <a id="logoBtn" class="logo" href="./"><span class="logo-mark">▶</span>Mirror<span class="hi">Movie</span></a>
     <div class="header-actions">
       <input type="text" id="searchInput" class="search-input" placeholder="Search movies, series..." />
-      <a id="headerDownloadBtn" href="" class="btn-primary" rel="noopener noreferrer" download>Download App</a>
+      <a id="headerDownloadBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.1.28-128/MirrorMovie.apk" class="btn-primary" rel="noopener noreferrer" download>Download App</a>
     </div>
   </header>
 
@@ -231,7 +231,7 @@
       </div>
     </div>
     <div class="floating-actions">
-      <a id="floatingDownloadBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.4.9/nextflix.apk" class="btn-primary" rel="noopener noreferrer" download>Download</a>
+      <a id="floatingDownloadBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.1.28-128/MirrorMovie.apk" class="btn-primary" rel="noopener noreferrer" download>Download</a>
       <button id="closeFloatingDl" class="close-dl" type="button" aria-label="Close">×</button>
     </div>
   </div>
@@ -240,9 +240,11 @@
 
   <script>
     const MOVIES_URL = 'https://raw.githubusercontent.com/ahsansheikh12aa-cmyk/Nextflix-date/main/movies.json';
-    const DOWNLOAD_URL = 'https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.4.9/nextflix.apk';
+    const VERSION_URL = 'https://raw.githubusercontent.com/ahsansheikh12aa-cmyk/Nextflix-date/main/version.json';
+    const FALLBACK_DOWNLOAD_URL = 'https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.1.28-128/MirrorMovie.apk';
     const SAFE_HOSTS = ['github.com', 'objects.githubusercontent.com', 'raw.githubusercontent.com'];
 
+    let activeDownloadUrl = FALLBACK_DOWNLOAD_URL;
     let allMovies = [];
     let selectedCategory = 'All';
     let currentMovieIndex = -1;
@@ -259,12 +261,36 @@
       }
     }
 
-    function applyDownloadLinks() {
-      if (!isSafeUrl(DOWNLOAD_URL, false)) return;
+    function applyDownloadLinks(url = activeDownloadUrl) {
+      if (!isSafeUrl(url, false)) return;
+      activeDownloadUrl = url.trim();
       ['headerDownloadBtn', 'heroDownloadBtn', 'floatingDownloadBtn'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.href = DOWNLOAD_URL;
+        if (el) el.href = activeDownloadUrl;
       });
+    }
+
+    function updateDownloadLabels(version, build) {
+      const sub = document.querySelector('.floating-sub');
+      if (sub && version) {
+        sub.textContent = build
+          ? `MirrorMovie Android v${version} (${build})`
+          : `MirrorMovie Android v${version}`;
+      }
+    }
+
+    async function syncLatestDownloadUrl() {
+      try {
+        const res = await fetch(`${VERSION_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && isSafeUrl(data.url, false)) {
+          applyDownloadLinks(data.url);
+        }
+        updateDownloadLabels(data?.version, data?.build);
+      } catch {
+        // Keep fallback URL if network/fetch fails
+      }
     }
 
     function renderHeroWall() {
@@ -445,7 +471,8 @@
       document.body.style.paddingBottom = '0px';
     });
 
-    applyDownloadLinks();
+    applyDownloadLinks(FALLBACK_DOWNLOAD_URL);
+    syncLatestDownloadUrl();
     loadMovies();
   </script>
 </body>
