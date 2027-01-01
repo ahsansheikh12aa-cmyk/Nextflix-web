@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MirrorMovie - Web Catalog</title>
-  <meta name="description" content="Browse the MirrorMovie catalog." />
+  <meta name="description" content="Browse the MirrorMovie catalog and download the app." />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="LrzSUZPCyPTMvp83UMI8abMsBKLN0_iyECgpK1fMj0A" />
   <link rel="canonical" href="https://ahsansheikh12aa-cmyk.github.io/Nextflix-web/" />
@@ -45,6 +45,14 @@
       padding: 9px 14px; border-radius: 10px; font-size: 14px; width: 225px; outline: none;
     }
     .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--glow); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: var(--accent-ink); text-decoration: none;
+      padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; border: none; cursor: pointer;
+      box-shadow: 0 6px 22px var(--glow);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-secondary {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
       padding: 9px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
@@ -52,7 +60,7 @@
     }
     .btn-secondary:hover { border-color: var(--accent); }
     .hero {
-      padding: 40px 20px 28px; text-align: center;
+      padding: 40px 20px 30px; text-align: center;
       background:
         radial-gradient(ellipse at top, var(--glow), transparent 62%),
         linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
@@ -65,7 +73,7 @@
       padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
     }
     .hero h1 { font-size: 32px; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.4px; }
-    .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto; line-height: 1.5; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto 18px; line-height: 1.5; }
     .pills { display: flex; gap: 8px; overflow-x: auto; padding: 20px 20px 14px; scrollbar-width: none; }
     .pill {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
@@ -114,6 +122,7 @@
     <a id="logoBtn" class="logo" href="./"><span class="logo-mark">▶</span>Mirror<span class="hi">Movie</span></a>
     <div class="header-actions">
       <input type="text" id="searchInput" class="search-input" placeholder="Search movies, series..." />
+      <a id="headerDownloadBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases" class="btn-primary" target="_blank" rel="noopener noreferrer">Download App</a>
     </div>
   </header>
 
@@ -122,6 +131,7 @@
       <div class="kicker">MirrorMovie</div>
       <h1>Streaming Reflected.</h1>
       <p>Watch and discover movies and series in one place.</p>
+      <a id="heroDownloadBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases" class="btn-primary" target="_blank" rel="noopener noreferrer">Download App</a>
     </section>
     <main>
       <div id="pills" class="pills"></div>
@@ -161,6 +171,7 @@
 
   <script>
     const MOVIES_URL = 'https://raw.githubusercontent.com/ahsansheikh12aa-cmyk/Nextflix-date/main/movies.json';
+    const DOWNLOAD_URL = 'https://github.com/ahsansheikh12aa-cmyk/movie-app/releases';
     const SAFE_HOSTS = ['github.com', 'objects.githubusercontent.com', 'raw.githubusercontent.com'];
 
     let allMovies = [];
@@ -177,6 +188,12 @@
       } catch {
         return false;
       }
+    }
+
+    function applyDownloadLinks() {
+      if (!isSafeUrl(DOWNLOAD_URL, false)) return;
+      document.getElementById('headerDownloadBtn').href = DOWNLOAD_URL;
+      document.getElementById('heroDownloadBtn').href = DOWNLOAD_URL;
     }
 
     function formatCategory(m) {
@@ -334,6 +351,7 @@
       renderMovies();
     });
 
+    applyDownloadLinks();
     loadMovies();
   </script>
 </body>
