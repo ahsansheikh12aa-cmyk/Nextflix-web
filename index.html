@@ -12,17 +12,17 @@
     :root {
       --accent: #ef4444;
       --accent-hover: #dc2626;
-      --glow: rgba(239, 68, 68, 0.22);
+      --glow: rgba(239, 68, 68, 0.28);
       --accent-ink: #ffffff;
       --bg: #09090d;
       --surface: #14141c;
       --card: #161620;
       --border: rgba(255, 255, 255, 0.11);
       --text: #f9fafb;
-      --muted: #a1a1aa;
+      --muted: #b4b4be;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 92px; }
     header {
       position: sticky; top: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
@@ -59,28 +59,51 @@
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none;
     }
     .btn-secondary:hover { border-color: var(--accent); }
+
+    /* Tilted poster collage hero */
     .hero {
-      padding: 40px 20px 30px; text-align: center;
-      background:
-        radial-gradient(ellipse at top, var(--glow), transparent 62%),
-        linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      position: relative; overflow: hidden;
+      min-height: 310px; display: flex; align-items: center;
+      padding: 44px 24px;
       border-bottom: 1px solid var(--border);
+      background: #07070b;
     }
+    .hero-wall {
+      position: absolute; inset: -38%;
+      display: grid; grid-template-columns: repeat(8, minmax(90px, 1fr));
+      gap: 12px;
+      transform: rotate(-12deg) scale(1.08);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .hero-wall img {
+      width: 100%; aspect-ratio: 2/3; object-fit: cover;
+      border-radius: 8px; background: #14141c;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(9,9,13,0.96) 0%, rgba(9,9,13,0.82) 52%, rgba(9,9,13,0.45) 100%),
+        linear-gradient(180deg, rgba(9,9,13,0.35) 0%, rgba(9,9,13,0.95) 100%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 620px; }
     .kicker {
       display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
       text-transform: uppercase; color: var(--accent);
-      background: var(--glow); border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.35);
       padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
     }
-    .hero h1 { font-size: 32px; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.4px; }
-    .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto 18px; line-height: 1.5; }
+    .hero h1 { font-size: 36px; font-weight: 900; margin-bottom: 10px; letter-spacing: -0.4px; }
+    .hero p { color: var(--muted); font-size: 15.5px; max-width: 520px; margin-bottom: 20px; line-height: 1.55; }
+
     .pills { display: flex; gap: 8px; overflow-x: auto; padding: 20px 20px 14px; scrollbar-width: none; }
     .pill {
       background: var(--surface); color: var(--text); border: 1px solid var(--border);
       padding: 7px 15px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    main { max-width: 1280px; margin: 0 auto; padding-bottom: 44px; }
+    main { max-width: 1280px; margin: 0 auto; padding-bottom: 32px; }
     .grid, .suggestions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; padding: 0 20px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
@@ -108,7 +131,35 @@
     .copy-note { font-size: 12px; color: var(--accent); min-height: 16px; }
     .suggestions-section { margin-top: 28px; }
     .section-title { font-size: 18px; font-weight: 900; margin: 0 20px 14px; border-left: 4px solid var(--accent); padding-left: 10px; }
+
+    /* MovieBox-style floating download bar */
+    .floating-dl {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 200;
+      max-width: 780px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 16px;
+      background: linear-gradient(90deg, #1b0b0e 0%, #2a0d12 55%, #161620 100%);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .floating-dl-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .floating-badge {
+      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 15px;
+    }
+    .floating-title { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .floating-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .floating-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .close-dl {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 15px; line-height: 1;
+    }
+
     @media (max-width: 900px) {
+      .hero h1 { font-size: 28px; }
+      .hero-wall { grid-template-columns: repeat(5, minmax(75px, 1fr)); }
       .watch-layout { grid-template-columns: 1fr; }
       .side-panel { position: static; flex-direction: row; flex-wrap: wrap; }
       .side-heading { width: 100%; }
@@ -128,10 +179,14 @@
 
   <div id="homeView">
     <section class="hero">
-      <div class="kicker">MirrorMovie</div>
-      <h1>Streaming Reflected.</h1>
-      <p>Watch and discover movies and series in one place.</p>
-      <a id="heroDownloadBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.4.9/nextflix.apk" class="btn-primary" rel="noopener noreferrer" download>Download App</a>
+      <div id="heroWall" class="hero-wall" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="kicker">MirrorMovie</div>
+        <h1>Movies &amp; Series, On Demand.</h1>
+        <p>Watch and discover movies and series in one place.</p>
+        <a id="heroDownloadBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.4.9/nextflix.apk" class="btn-primary" rel="noopener noreferrer" download>Download App</a>
+      </div>
     </section>
     <main>
       <div id="pills" class="pills"></div>
@@ -167,6 +222,20 @@
     </div>
   </section>
 
+  <div id="floatingDl" class="floating-dl" role="region" aria-label="App download">
+    <div class="floating-dl-left">
+      <div class="floating-badge">▶</div>
+      <div style="min-width:0;">
+        <div class="floating-title">Open App to Watch &amp; Download</div>
+        <div class="floating-sub">MirrorMovie Android Catalog</div>
+      </div>
+    </div>
+    <div class="floating-actions">
+      <a id="floatingDownloadBtn" href="https://github.com/ahsansheikh12aa-cmyk/movie-app/releases/download/v1.4.9/nextflix.apk" class="btn-primary" rel="noopener noreferrer" download>Download</a>
+      <button id="closeFloatingDl" class="close-dl" type="button" aria-label="Close">×</button>
+    </div>
+  </div>
+
   <footer>&copy; 2027 MirrorMovie.</footer>
 
   <script>
@@ -192,8 +261,28 @@
 
     function applyDownloadLinks() {
       if (!isSafeUrl(DOWNLOAD_URL, false)) return;
-      document.getElementById('headerDownloadBtn').href = DOWNLOAD_URL;
-      document.getElementById('heroDownloadBtn').href = DOWNLOAD_URL;
+      ['headerDownloadBtn', 'heroDownloadBtn', 'floatingDownloadBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = DOWNLOAD_URL;
+      });
+    }
+
+    function renderHeroWall() {
+      const wall = document.getElementById('heroWall');
+      if (!wall) return;
+      const posters = allMovies
+        .map(m => m.poster || m.backdrop || '')
+        .filter(src => isSafeUrl(src, true));
+      if (!posters.length) return;
+      wall.innerHTML = '';
+      for (let i = 0; i < 32; i++) {
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = '';
+        img.src = posters[i % posters.length];
+        img.onerror = () => { img.style.visibility = 'hidden'; };
+        wall.appendChild(img);
+      }
     }
 
     function formatCategory(m) {
@@ -210,6 +299,7 @@
         const list = Array.isArray(raw) ? raw : (raw.movies || []);
         allMovies = list.filter(m => m && m.title && isSafeUrl(m.video, true));
         status.style.display = 'none';
+        renderHeroWall();
         renderCategories();
         renderMovies();
         openFromHashIfPresent();
@@ -349,6 +439,10 @@
     document.getElementById('searchInput').addEventListener('input', () => {
       if (document.getElementById('watchView').classList.contains('active')) showHomeView(true);
       renderMovies();
+    });
+    document.getElementById('closeFloatingDl').addEventListener('click', () => {
+      document.getElementById('floatingDl').style.display = 'none';
+      document.body.style.paddingBottom = '0px';
     });
 
     applyDownloadLinks();
